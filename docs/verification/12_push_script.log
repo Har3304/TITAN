@@ -1,0 +1,25 @@
+# command: ./push_to_github.sh https://github.com/example/titan.git  (URL rewritten to a local bare repository with git insteadOf; no network, nothing sent to GitHub)
+# started: 2026-12-22T11:39:39Z
+# ---
+Pushing to https://github.com/example/titan.git (branch main). If asked for a password, paste a personal access token.
+fatal: expected 'acknowledgments', received 'packfile'
+warning: push negotiation failed; proceeding anyway with push
+To file:///tmp/bare.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+Done: a30213b is on https://github.com/example/titan
+# exit_code: 0
+# files in pushed commit: 131
+# .env pushed? 0
+# node_modules/.venv/dist/db pushed? 0
+# second run:
+Everything up-to-date
+branch 'main' set up to track 'origin/main'.
+Done: a30213b is on https://github.com/example/titan
+# bad url:
+That does not look like a GitHub repository URL: http://example.com/x
+# no arg:
+Usage: ./push_to_github.sh https://github.com/<you>/<repository>.git
+# forced secret (git add -f .env):
+Refusing to push: these files look like secrets or local data:
+.env

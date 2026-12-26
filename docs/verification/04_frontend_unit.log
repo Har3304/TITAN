@@ -1,0 +1,23 @@
+# command: npm --prefix frontend test
+# started: 2026-12-22T11:49:19Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+
+> titan-web@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/claude/TITAN/frontend
+
+ ✓ src/theme/tokens.test.ts (46 tests) 227ms
+ ✓ src/theme/defaults.test.ts (2 tests) 14ms
+
+ Test Files  2 passed (2)
+      Tests  48 passed (48)
+   Start at  17:19:20
+   Duration  815ms (transform 109ms, setup 0ms, collect 114ms, tests 240ms, environment 1ms, prepare 124ms)
+
+# exit_code: 0

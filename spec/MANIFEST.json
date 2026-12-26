@@ -1,0 +1,36 @@
+{
+  "project": "TITAN",
+  "title": "Manufacturing intelligence",
+  "original_master_sha256": "4e9e301da7c873128773bb8bd3409264075db11d6c0b23b579e2530824c79f00",
+  "missing_image_files": [],
+  "files": {
+    "TITAN_MASTER_PROMPT.md": {
+      "sha256": "55f522c9c17873584e1f73c90d700fcae7ebe85ff70bfcf57285126e69f1e515",
+      "bytes": 24129
+    },
+    "CLAUDE_INSTRUCTIONS.md": {
+      "sha256": "2b3b432dcb1911eafe84efa2de6bbcbed75350e28437cf78397e55aaa15bf66b",
+      "bytes": 3802
+    },
+    "ACCEPTANCE_CASE.json": {
+      "sha256": "d71ff75b3a7d4a2838dec145682db08fd7a2530a826f9ae9ec703d4f17f684d5",
+      "bytes": 531
+    },
+    "DESIGN_PREVIEW.html": {
+      "sha256": "3b6dee26fc6365bdd8a0148fa64b00e864821aa570f2618cabed090c7b2be27b",
+      "bytes": 11558
+    },
+    "Reference_Images/01_Production_line.png": {
+      "sha256": "d86556f878df02015d7d15db3bb8527fa895b49740bc0adc9b8949af939826ee",
+      "bytes": 160844
+    },
+    "Reference_Images/02_Inspection_planner.png": {
+      "sha256": "2f66df7b7a683abdff83184e15a83abc7f83c08f2dfa8fc8602f3a01d2157cd9",
+      "bytes": 141722
+    },
+    "Reference_Images/03_Work_order.png": {
+      "sha256": "5c569fb27cebfcbbb782d9bb1d11cf002eae8c308d76268bfc3af4135a179771",
+      "bytes": 130092
+    }
+  }
+}

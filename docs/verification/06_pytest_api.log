@@ -1,0 +1,86 @@
+# command: python -m pytest -q -rA --ignore=tests/test_browser.py -p no:cacheprovider -W ignore::DeprecationWarning
+# started: 2026-12-22T11:49:26Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+....................................................................     [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/claude/TITAN/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_acceptance.py::test_expected_values_are_internally_consistent
+PASSED tests/test_acceptance.py::test_titan01_oee_outage_anomaly_delay_export
+PASSED tests/test_acceptance.py::test_titan02_changed_evidence_changes_the_result
+PASSED tests/test_acceptance.py::test_boundary_zero_planned_time_is_undefined
+PASSED tests/test_acceptance.py::test_boundary_part_arrives_exactly_at_window_start
+PASSED tests/test_acceptance.py::test_boundary_window_past_shift_end_and_no_window_left
+PASSED tests/test_acceptance.py::test_missing_dependency_no_history_means_no_baseline_not_a_guess
+PASSED tests/test_acceptance.py::test_adversarial_scenario_input_is_rejected
+PASSED tests/test_acceptance.py::test_expected_values_never_reach_the_runtime
+PASSED tests/test_ask.py::test_policy_tool_selection_changes_with_the_evidence
+PASSED tests/test_ask.py::test_other_intents_use_other_tools
+PASSED tests/test_ask.py::test_verifier_rules
+PASSED tests/test_ask.py::test_model_loop_selects_tools_from_evidence_mock
+PASSED tests/test_ask.py::test_verifier_challenges_an_unsupported_model_conclusion_mock
+PASSED tests/test_ask.py::test_model_cannot_call_forbidden_tools_or_smuggle_scope_mock
+PASSED tests/test_ask.py::test_provider_failure_retries_are_bounded_then_cooldown_then_fallback_mock
+PASSED tests/test_ask.py::test_token_ceiling_and_step_budget_stop_the_loop_mock
+PASSED tests/test_ask.py::test_no_model_call_without_configuration_consent_or_in_offline_mode
+PASSED tests/test_ask.py::test_offline_path_makes_no_network_request_at_all
+PASSED tests/test_ask.py::test_replay_provider_is_labelled_replay
+PASSED tests/test_ask.py::test_provider_status_never_exposes_the_key
+PASSED tests/test_domain.py::test_oee_is_exact_and_rounded_only_for_display
+PASSED tests/test_domain.py::test_oee_boundaries[args0-undefined]
+PASSED tests/test_domain.py::test_oee_boundaries[args1-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args2-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args3-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args4-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args5-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args6-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args7-invalid]
+PASSED tests/test_domain.py::test_oee_boundaries[args8-invalid]
+PASSED tests/test_domain.py::test_oee_degenerate_but_defined_cases
+PASSED tests/test_domain.py::test_units_are_normalised_and_unknown_units_rejected
+PASSED tests/test_domain.py::test_gap_detection_and_alignment_never_interpolate
+PASSED tests/test_domain.py::test_anomaly_baseline_is_time_split_and_ignores_missing_samples
+PASSED tests/test_domain.py::test_solver_part_delay_removes_only_the_window_before_arrival
+PASSED tests/test_domain.py::test_solver_technician_deadline_asset_and_commitment_constraints
+PASSED tests/test_domain.py::test_solver_prefers_the_window_that_loses_least_output
+PASSED tests/test_ingest.py::test_fresh_workspace_is_empty_then_csv_import_reaches_the_same_result_as_the_demo
+PASSED tests/test_ingest.py::test_preview_explains_every_rejected_row_and_keeps_the_original
+PASSED tests/test_ingest.py::test_revert_and_reprocess_are_reversible_and_reimport_is_all_duplicates
+PASSED tests/test_ingest.py::test_file_limits_and_malformed_files
+PASSED tests/test_ingest.py::test_hostile_text_is_stored_as_text_and_neutralised_in_exports
+PASSED tests/test_permissions.py::test_every_workspace_route_refuses_another_tenants_ids
+PASSED tests/test_permissions.py::test_own_workspace_cannot_reach_foreign_objects_by_id
+PASSED tests/test_permissions.py::test_role_matrix
+PASSED tests/test_permissions.py::test_presenter_view_is_redacted_at_the_api_boundary
+PASSED tests/test_permissions.py::test_sessions_logout_and_demo_accounts
+PASSED tests/test_permissions.py::test_expired_session_is_refused
+PASSED tests/test_permissions.py::test_logs_redact_secrets
+PASSED tests/test_runs.py::test_idempotency_key_returns_the_same_run
+PASSED tests/test_runs.py::test_events_are_sequenced_and_resumable
+PASSED tests/test_runs.py::test_step_through_pauses_after_each_role_and_cancel_stops_it
+PASSED tests/test_runs.py::test_crash_after_checkpoint_resumes_without_repeating_work
+PASSED tests/test_runs.py::test_a_failing_step_leaves_no_partial_writes
+PASSED tests/test_runs.py::test_replay_reports_whether_inputs_changed
+PASSED tests/test_runs.py::test_run_in_an_empty_workspace_fails_with_a_reason
+PASSED tests/test_runs.py::test_role_tool_allowlist_and_budget
+PASSED tests/test_workflow.py::test_approval_is_bound_to_inputs_and_goes_stale_when_data_changes
+PASSED tests/test_workflow.py::test_approval_expires
+PASSED tests/test_workflow.py::test_author_cannot_review_and_rejection_is_recorded
+PASSED tests/test_workflow.py::test_proposed_action_shows_a_diff_and_changes_nothing_until_applied
+PASSED tests/test_workflow.py::test_dragged_window_is_checked_without_being_saved
+PASSED tests/test_workflow.py::test_mode_switch_keeps_validated_work_and_rechecks_pending_actions
+PASSED tests/test_workflow.py::test_bounded_mode_auto_applies_only_allowlisted_reversible_steps
+PASSED tests/test_workflow.py::test_theme_preferences_are_validated_and_personal_choice_wins
+PASSED tests/test_workflow.py::test_no_endpoint_can_actuate_equipment
+PASSED tests/test_workflow.py::test_migrations_match_the_models
+68 passed, 1 warning in 112.92s (0:01:52)
+# exit_code: 0

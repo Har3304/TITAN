@@ -1,0 +1,11 @@
+check	command	exit_code	log
+01_ruff	ruff check backend tests	0	docs/verification/01_ruff.log
+02_mypy	mypy	0	docs/verification/02_mypy.log
+03_frontend_typecheck	npm --prefix frontend run typecheck	0	docs/verification/03_frontend_typecheck.log
+04_frontend_unit	npm --prefix frontend test	0	docs/verification/04_frontend_unit.log
+05_frontend_build	npm --prefix frontend run build	0	docs/verification/05_frontend_build.log
+06_pytest_api	python -m pytest -q -rA --ignore=tests/test_browser.py -p no:cacheprovider -W ignore::DeprecationWarning	0	docs/verification/06_pytest_api.log
+07_pytest_browser	python -m pytest -q -rA tests/test_browser.py -p no:cacheprovider -W ignore::DeprecationWarning	0	docs/verification/07_pytest_browser.log
+08_pytest_critical_repeat	python -m pytest -q -rA -p no:cacheprovider -W ignore::DeprecationWarning tests/test_acceptance.py tests/test_permissions.py tests/test_runs.py::test_crash_after_checkpoint_resumes_without_repeating_work tests/test_runs.py::test_a_failing_step_leaves_no_partial_writes tests/test_workflow.py::test_approval_is_bound_to_inputs_and_goes_stale_when_data_changes tests/test_ask.py::test_provider_failure_retries_are_bounded_then_cooldown_then_fallback_mock	0	docs/verification/08_pytest_critical_repeat.log
+09_benchmark	python -m titan.bench --shifts 300 --seed 11	0	docs/verification/09_benchmark.log
+10_migrations_fresh_db	env TITAN_DB_URL=sqlite:////tmp/titan_verify_mig.db alembic upgrade head	0	docs/verification/10_migrations_fresh_db.log

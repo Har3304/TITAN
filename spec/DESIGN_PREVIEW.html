@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Design reference</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,Arial,sans-serif;--line:color-mix(in srgb,var(--ink) 16%,transparent);--wash:color-mix(in srgb,var(--a) 10%,var(--card));--muted:color-mix(in srgb,var(--ink) 73%,var(--card));font-variant-numeric:tabular-nums}
+header,nav,.flex,.actions,.brand,button,.row{display:flex;align-items:center;gap:16px}header{padding:0 4%;height:80px;background:var(--card);border-bottom:1px solid var(--line)}.brand{letter-spacing:3px;font-weight:800;font-size:20px;gap:10px}nav{margin:auto;gap:4px}button,select{font:inherit;color:inherit;background:var(--card);padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;font-size:14px;font-weight:550}nav button{border-color:transparent}button:hover,.on{color:var(--a);background:var(--wash);border-color:var(--a)}main{width:92%;margin:32px auto;max-width:1520px}.flex{justify-content:space-between}.ey,small{font:600 12px 'DejaVu Sans Mono',monospace;letter-spacing:1.15px;color:var(--a);text-transform:uppercase}small{font-size:11px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font:600 43px var(--font);letter-spacing:-1.4px;margin-top:8px}h2{font:600 23px var(--font);letter-spacing:-.45px}h3{font:600 30px/1.17 var(--font);letter-spacing:-.65px;margin:14px 0}p{line-height:1.6;color:var(--muted)}section,.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:25px}section{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0;padding:19px 0}section>div{padding:0 26px;display:flex;align-items:center;gap:18px}section>div+div{border-left:1px solid var(--line)}strong{font-size:31px;letter-spacing:-1px;color:var(--a);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(305px,1fr);gap:20px}.panel{min-width:0}.pill{font-size:13px;padding:7px 12px;background:var(--wash);color:var(--a);border-radius:30px;white-space:nowrap}.canvas{margin:21px 0;background-image:radial-gradient(var(--line) .9px,transparent 1px);background-size:16px 16px;background-position:center;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.canvas svg{display:block;width:100%}.row{padding:16px 0;border-top:1px solid var(--line);justify-content:space-between;font-size:14px}.row span:last-child{color:var(--a);font-weight:600}.ask{background:var(--wash);padding:18px;border-radius:var(--radius);margin-top:20px;line-height:1.5}.ask .ey{margin-bottom:7px}.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.themes button{display:block;text-align:left;padding:12px;font-size:13px}.palette{display:flex;height:29px;border-radius:5px;overflow:hidden;margin-bottom:9px;border:1px solid var(--line)}i{flex:1}table{width:100%;border-collapse:collapse;margin-top:24px;text-align:left}td,th{padding:19px 10px;border-bottom:1px solid var(--line)}th{background:var(--wash);font-size:13px}td:last-child{font-weight:600;color:var(--a)}footer{display:flex;justify-content:space-between;margin-top:21px}.sheet{padding:26px;border:1px solid var(--line);border-left:4px solid var(--a);margin-top:20px}.sheet h3{margin-top:0}.sheet p{margin-bottom:18px}.sheet .row{padding:12px 0}
+@media(max-width:1000px){header{height:auto;flex-wrap:wrap;padding:14px}nav{order:3;overflow:auto;width:100%}nav button{white-space:nowrap}section,.layout{grid-template-columns:1fr}section>div{padding:10px}table{font-size:12px}td,th{padding:12px 3px}.flex,footer{flex-wrap:wrap}.panel{overflow:auto;padding:14px}}
+</style><header></header><main></main><script>
+const d={"n": "TITAN", "t": 2, "v": ["Production line", "Inspection planner", "Work order"], "m": ["79.17%", "OEE", "420 min", "Running time", "380", "Good units"], "f": "Shift telemetry", "h": "Inspection window blocked", "b": "The spare arrives after the reserved window. A sensor gap and a later anomaly are separate observations.", "l": ["Constraint", "Original", "Updated", "Decision"], "r": [["Spare arrival", "12:00", "15:00", "Delayed"], ["Window A", "13:00\u201314:00", "Part missing", "Remove"], ["Window B", "15:30\u201316:30", "Part present", "Review"], ["Sensor gap", "10:00\u201310:15", "Unknown", "Preserve"]], "q": "Which slot remains feasible after the delay?", "c": "Check OEE against good units times ideal cycle divided by planned time. Treat zero planned time as undefined. Keep missing telemetry separate from anomalies. Remove infeasible windows and export only a proposed order. Never actuate equipment.", "index": 7, "title": "Manufacturing intelligence"};
+const T=['Neural Nexus 0B1120 151F35 EEF4FF 81E6D9','Porcelain F4F5F8 FFFFFF 19273A 2949B5','Blueprint 062B46 103B59 F2FAFF 80DEFF','Copper Atelier F8F0E5 FFFBF5 36241B 993D18','Orchid 211633 32244A FCF6FF E4B6FF','Field Notes EAF2EB FAFFFA 16392E 086149'].map(s=>[s.slice(0,-28),...s.slice(-27).split(' ').map(c=>'#'+c)])
+let page=0,t=d.t
+const a='var(--a)',c='var(--card)',k='var(--ink)',w='var(--wash)',m='var(--muted)'
+function chart(){
+let out=''
+function path(s,col=a,sw=2,dash=''){out+='<path d="'+s+'" stroke="'+col+'" stroke-width="'+sw+'" stroke-dasharray="'+dash+'" fill="none" stroke-linecap="round"/>'}
+function rect(x,y,width,height,fill=w,col=a){out+='<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="8" fill="'+fill+'" stroke="'+col+'"/>'}
+function dot(x,y,r=6,fill=a){out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+a+'" stroke-width="2"/>'}
+function label(x,y,txt,size=15,col=k){out+='<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="middle" font-weight="550" font-size="'+size+'">'+txt+'</text>'}
+function node(x,y,title,sub,width=174){rect(x-width/2,y-34,width,68,c);label(x,y-4,title,17);label(x,y+19,sub,13,a)}
+switch(d.n){
+case 'SENTINEL':
+rect(137,40,462,178,w,'var(--line)');label(368,67,'M7   /   Maintenance window',14,a)
+;['Node 07','Node 12'].forEach((v,i)=>{label(66,120+77*i,v);path('M135 '+(115+i*77)+'h655',m,1,'3 5')})
+for(let i=0;i<11;i++){let x=155+44*i;label(x,255,'+'+i+'m',12,m);if(i<10){path('M'+x+' 96v38',a,4);dot(x,115,5,c)}}
+dot(595,192,9);path('M604 192h40');node(716,192,'Anomaly','Review',143);node(716,115,'10 events','Group A',143);break
+case 'NEXUS':
+for(let y of [59,207])path('M182 136 C272 136 230 '+y+' 322 '+y,m,2,'5 5')
+path('M181 136H646',a,4);node(108,136,'Survey S1','42%   ·   original');node(409,59,'Syndication A','Same origin');node(409,207,'Syndication B','Same origin');node(704,136,'Correction C1','37%   ·   current');dot(409,136);break
+case 'LEDGER':
+for(let y of [66,206]){path('M191 136C314 136 273 '+y+' 404 '+y,a,y==66?6:4);path('M492 '+y+'h140',m,2,'5 5');node(416,y,y==66?'Invoice 101':'Invoice 102',y==66?'₹600':'₹400');node(700,y,'Supplier A',y==66?'Record 01':'Record 02',160)}
+node(112,136,'₹1,000','Bank line 01');dot(566,66,5);dot(566,206,5);break
+case 'TALENT':
+;['Python','Charting','SQL'].forEach((v,i)=>{let x=255+i*212;label(x,46,v,16);for(let j=0;j<2;j++){rect(x-94,69+j*87,188,71,i==2?c:w,i==2?m:a);label(x,111+j*87,i==2?'?   Unknown':'✓   Evidence',16,i==2?m:a)}})
+label(77,111,'Sample A');label(77,198,'Sample B');break
+case 'PRISM':
+path('M75 175H492V74H742',a,5);path('M75 74H492',m,1,'4 5');for(let [x,y,v,l] of [[94,175,'$20','Baseline'],[322,175,'$20','Footer edit'],[688,74,'$25','Plan update']]){dot(x,y,8,c);label(x,y-24,v,24);label(x,239,l,15,m)}
+rect(559,132,196,54);label(657,165,'+25%   /   seat',18,a);break
+case 'VERITAS':
+path('M50 135H761',m);path('M81 135H523',a,6)
+for(let [x,title,sub] of [[93,'15 May','Last review'],[364,'30 June','Current'],[573,'1 July','Overdue'],[728,'13 Aug','Old due date']]){dot(x,135,8,c);label(x,103,title,18);label(x,174,sub,14)}
+rect(57,36,393,34);label(253,59,'Version 1    /    90 days',14,a);rect(467,36,300,34);label(617,59,'Version 2    /    30 days',14,a);path('M460 25V209',m,2,'3 6');label(410,238,'47 days elapsed at the policy change',16);break
+case 'SKYWARD':
+for(let j=0;j<2;j++){let y=78+j*94;label(80,y+4,j?'Candidate':'Baseline');for(let i=0;i<15;i++)rect(164+38*i,y-20,29,40,i<(j?15:5)?(i<10?a:k):c,m);label(768,y+5,j?'15':'5',20)}
+path('M539 42V218',a,2,'4 4');label(539,28,'10 allowed',14,a);label(401,247,'One block represents one failed request',14,m);break
+case 'TITAN':
+path('M55 70H758',a,4);['Feed','Press','Inspect','Pack'].forEach((v,i)=>node(109+i*198,70,v,['01','02   /   selected','03','04'][i],156))
+for(let j=0;j<2;j++)for(let [start,end] of [[49,310],[398,761]]){let s='';for(let x=start;x<=end;x+=2)s+=(s?'L':'M')+x+' '+(162+66*j+9*Math.sin(x*.15+j)+4*Math.cos(x*.4)-(j==0?39*Math.exp(-(((x-594)/9)**2)):0));path(s,j?m:a,2)}
+rect(313,128,82,125);label(354,193,'Gap',14);label(668,128,'Anomaly',13);break}
+return '<svg viewBox="0 0 820 276">'+out+'</svg>'}
+function render(){
+let [theme,bg,card,ink,accent]=T[t]
+document.title=d.n+' · '+d.v[page]
+document.body.style.cssText='--bg:'+bg+';--card:'+card+';--ink:'+ink+';--a:'+accent+';--radius:'+ [10,14,3,6,22,12][t]+'px;--font:'+([1,3].includes(t)?'Georgia,serif':'Inter,sans-serif')
+document.querySelector('header').innerHTML='<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40">'+[0,1,2].map(i=>'<rect x="'+(4+i*6)+'" y="'+(4+i*6)+'" width="'+(32-12*i)+'" height="'+(32-12*i)+'" rx="3" transform="rotate('+(d.index*9+i*12)+' 20 20)" fill="none" stroke="'+a+'" stroke-width="2.4"/>').join('')+'</svg>'+d.n+'</div><nav>'+d.v.map((v,i)=>'<button class="'+(i==page?'on':'')+'" onclick="page='+i+';render()">'+v+'</button>').join('')+'</nav><select aria-label="Appearance" onchange="t=+this.value;render()">'+T.map(([v],i)=>'<option value="'+i+'" '+(t==i?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+let rows=d.r.map(r=>'<div class="row"><span>'+r[0]+'</span><span>'+r[3]+'</span></div>')
+let ask='<div class="ask"><div class="ey">Ask '+d.n+'</div>'+d.q+'</div>'
+let insight='<div class="ey">Decision note</div><h3>'+d.h+'</h3><p>'+d.b+'</p>'
+let title=(s,n)=>'<div class="flex"><h2>'+s+'</h2><span class="pill">'+n+'</span></div>'
+let content=page===0?title(d.f,'Evidence view')+'<div class="canvas">'+chart()+'</div><div class="flex"><small>Selected evidence</small><b>'+d.r[0][0]+' &nbsp; → &nbsp; '+d.r[0][3]+'</b></div>':page===1?title(d.v[1],'4 records')+'<table><tr>'+d.l.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+d.r.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>':title(d.v[2],'Draft · internal')+'<div class="sheet">'+insight+rows.join('')+'</div>'
+let side=page===2?'<div class="ey">Appearance studio</div><h3>'+theme+'</h3><p>Choose a preset for all three views.</p><div class="themes">'+T.map(([v,...cols],i)=>'<button onclick="t='+i+';render()" class="'+(i==t?'on':'')+'"><div class="palette">'+cols.map(s=>'<i style="background:'+s+'"></i>').join('')+'</div>'+v+'</button>').join('')+'</div>':insight+(page===0?ask:'<br>'+rows.slice(-2).join(''))
+document.querySelector('main').innerHTML='<div class="flex"><div><div class="ey">'+d.title+' &nbsp; / &nbsp; DEMO 01</div><h1>'+d.v[page]+'</h1></div><span class="pill">● &nbsp; Synthetic workspace</span></div><section>'+[0,2,4].map(i=>'<div><strong>'+d.m[i]+'</strong><p>'+d.m[i+1]+'</p></div>').join('')+'</section><div class="layout"><div class="panel">'+content+'</div><div class="panel">'+side+'</div></div><footer><small>Design preview &nbsp; / &nbsp; '+theme+'</small><small>0'+(page+1)+' &nbsp; / &nbsp; 03</small></footer>'
+}
+render()
+</script>

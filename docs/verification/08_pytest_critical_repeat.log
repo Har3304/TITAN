@@ -1,0 +1,38 @@
+# command: python -m pytest -q -rA -p no:cacheprovider -W ignore::DeprecationWarning tests/test_acceptance.py tests/test_permissions.py tests/test_runs.py::test_crash_after_checkpoint_resumes_without_repeating_work tests/test_runs.py::test_a_failing_step_leaves_no_partial_writes tests/test_workflow.py::test_approval_is_bound_to_inputs_and_goes_stale_when_data_changes tests/test_ask.py::test_provider_failure_retries_are_bounded_then_cooldown_then_fallback_mock
+# started: 2026-12-22T11:52:47Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+....................                                                     [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/claude/TITAN/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_acceptance.py::test_expected_values_are_internally_consistent
+PASSED tests/test_acceptance.py::test_titan01_oee_outage_anomaly_delay_export
+PASSED tests/test_acceptance.py::test_titan02_changed_evidence_changes_the_result
+PASSED tests/test_acceptance.py::test_boundary_zero_planned_time_is_undefined
+PASSED tests/test_acceptance.py::test_boundary_part_arrives_exactly_at_window_start
+PASSED tests/test_acceptance.py::test_boundary_window_past_shift_end_and_no_window_left
+PASSED tests/test_acceptance.py::test_missing_dependency_no_history_means_no_baseline_not_a_guess
+PASSED tests/test_acceptance.py::test_adversarial_scenario_input_is_rejected
+PASSED tests/test_acceptance.py::test_expected_values_never_reach_the_runtime
+PASSED tests/test_permissions.py::test_every_workspace_route_refuses_another_tenants_ids
+PASSED tests/test_permissions.py::test_own_workspace_cannot_reach_foreign_objects_by_id
+PASSED tests/test_permissions.py::test_role_matrix
+PASSED tests/test_permissions.py::test_presenter_view_is_redacted_at_the_api_boundary
+PASSED tests/test_permissions.py::test_sessions_logout_and_demo_accounts
+PASSED tests/test_permissions.py::test_expired_session_is_refused
+PASSED tests/test_permissions.py::test_logs_redact_secrets
+PASSED tests/test_runs.py::test_crash_after_checkpoint_resumes_without_repeating_work
+PASSED tests/test_runs.py::test_a_failing_step_leaves_no_partial_writes
+PASSED tests/test_workflow.py::test_approval_is_bound_to_inputs_and_goes_stale_when_data_changes
+PASSED tests/test_ask.py::test_provider_failure_retries_are_bounded_then_cooldown_then_fallback_mock
+20 passed, 1 warning in 53.00s
+# exit_code: 0

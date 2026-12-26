@@ -1,0 +1,32 @@
+# command: env -i (no credentials) ./setup.sh ; uvicorn ; curl acceptance flow
+# started: 2026-12-22T11:38:54Z
+# cwd: /tmp/clean (fresh copy without .venv, node_modules, dist, data)
+# os: Linux 6.18.44-fc-v4990 x86_64
+# ---
+
+added 98 packages in 1s
+
+> titan-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.58 kB │ gzip:  0.34 kB
+dist/assets/index-BAyVy_Ef.css   18.39 kB │ gzip:  4.69 kB
+dist/assets/index-DV_oheKu.js   238.60 kB │ gzip: 74.72 kB
+✓ built in 1.20s
+Setup done. Start the demo with ./run_demo.sh
+# setup exit_code: 0
+# --- server started with env -i (no keys). Requests:
+GET /api/health -> {"status":"ok","version":"0.1.0"}
+GET / -> 200 text/html; charset=utf-8
+GET /api/meta provider -> {'provider': 'none', 'configured': False, 'detail': 'No model provider configured. Offline calculations are unaffected.', 'label': None, 'model': None}
+POST /api/demo/start -> workspace created
+overview OEE -> 79.17 [('W-A', True), ('W-B', True)]
+run (background thread) -> completed ['W-A', 'W-B'] W-A
+SSE stream tail -> 2 events after seq 20, then end
+without token -> 401
+# exit_code: 0

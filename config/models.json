@@ -1,0 +1,29 @@
+{
+  "_note": "Model ids, capabilities, limits and prices are configuration, not code. A null price means UNKNOWN: cost is then reported as unknown and only the token ceiling is enforced. Verify prices with the provider before relying on them.",
+  "models": {
+    "huggingface": {
+      "default_model": "meta-llama/Llama-3.3-70B-Instruct",
+      "base_url": "https://router.huggingface.co/v1",
+      "json_mode": false,
+      "context_tokens": 8000,
+      "usd_per_1k_input": null,
+      "usd_per_1k_output": null
+    },
+    "groq": {
+      "default_model": "llama-3.3-70b-versatile",
+      "base_url": "https://api.groq.com/openai/v1",
+      "json_mode": true,
+      "context_tokens": 8000,
+      "usd_per_1k_input": null,
+      "usd_per_1k_output": null
+    },
+    "ollama": {
+      "default_model": "llama3.2:3b",
+      "base_url": "http://localhost:11434",
+      "json_mode": true,
+      "context_tokens": 4000,
+      "usd_per_1k_input": 0,
+      "usd_per_1k_output": 0
+    }
+  }
+}

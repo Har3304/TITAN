@@ -1,0 +1,10 @@
+# command: python -m titan.bench --shifts 300 --seed 11
+# started: 2026-12-22T11:53:41Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+fast {"baseline": {"false_alarms": 0.0, "detected_before_failure": 0.9859154929577465, "lead_time_min": 15.0, "schedule_feasible": 0.014084507042253521, "lost_planned_output": 178.30985915492957}, "fixed": {"false_alarms": 0.36, "detected_before_failure": 0.18309859154929578, "lead_time_min": 4.0, "schedule_feasible": 0.0, "lost_planned_output": 180.0}} {'baseline_earlier': 141, 'fixed_earlier': 1, 'tie_or_neither': 0, 'n': 142}
+slow {"baseline": {"false_alarms": 0.0, "detected_before_failure": 0.9577464788732394, "lead_time_min": 141.0, "schedule_feasible": 0.7746478873239436, "lost_planned_output": 87.04225352112677}, "fixed": {"false_alarms": 0.36, "detected_before_failure": 0.19014084507042253, "lead_time_min": 36, "schedule_feasible": 0.0, "lost_planned_output": 180.0}} {'baseline_earlier': 136, 'fixed_earlier': 0, 'tie_or_neither': 6, 'n': 142}
+# exit_code: 0

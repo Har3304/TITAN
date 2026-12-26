@@ -1,0 +1,36 @@
+# command: python -m pytest -q -rA tests/test_browser.py -p no:cacheprovider -W ignore::DeprecationWarning
+# started: 2026-12-22T11:51:21Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+..................                                                       [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/claude/TITAN/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_browser.py::test_acceptance_flow_ui_to_export[390]
+PASSED tests/test_browser.py::test_acceptance_flow_ui_to_export[768]
+PASSED tests/test_browser.py::test_acceptance_flow_ui_to_export[1440]
+PASSED tests/test_browser.py::test_ask_two_contrasting_runs_and_evidence_links
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[neural-nexus]
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[porcelain]
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[blueprint]
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[copper-atelier]
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[orchid]
+PASSED tests/test_browser.py::test_theme_matrix_with_a_review_open[field-notes]
+PASSED tests/test_browser.py::test_switching_every_preset_during_a_run_preserves_state
+PASSED tests/test_browser.py::test_theme_persists_without_a_flash_and_preview_does_not
+PASSED tests/test_browser.py::test_keyboard_operation_and_visible_focus
+PASSED tests/test_browser.py::test_pointer_drag_shows_conflicts_inline
+PASSED tests/test_browser.py::test_reduced_motion_and_motion_off
+PASSED tests/test_browser.py::test_empty_denied_partial_offline_and_retry_states
+PASSED tests/test_browser.py::test_mobile_layout_390
+PASSED tests/test_browser.py::test_app_runs_under_its_own_csp
+18 passed, 1 warning in 84.72s (0:01:24)
+# exit_code: 0

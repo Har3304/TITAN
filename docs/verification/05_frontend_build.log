@@ -1,0 +1,21 @@
+# command: npm --prefix frontend run build
+# started: 2026-12-22T11:49:21Z
+# cwd: /home/claude/TITAN
+# os: Linux 6.18.44-fc-v4990 x86_64
+# python: Python 3.13.18 | node: v22.23.5 | npm: 10.9.9
+# git: no commit: working tree only
+# ---
+
+> titan-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.58 kB │ gzip:  0.34 kB
+dist/assets/index-BAyVy_Ef.css   18.39 kB │ gzip:  4.69 kB
+dist/assets/index-DV_oheKu.js   238.60 kB │ gzip: 74.72 kB
+✓ built in 1.29s
+# exit_code: 0

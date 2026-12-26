@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "planned_min": 480,
+    "running_min": 420,
+    "ideal_cycle_min": 1,
+    "total": 400,
+    "good": 380,
+    "independent_counts": true,
+    "gap": [
+      "10:00",
+      "10:15"
+    ],
+    "anomaly": "11:00",
+    "part_eta": [
+      "12:00",
+      "15:00"
+    ],
+    "slots": [
+      [
+        "13:00",
+        "14:00"
+      ],
+      [
+        "15:30",
+        "16:30"
+      ]
+    ]
+  },
+  "expected": {
+    "oee_pct": 79.17,
+    "after_delay": [
+      "15:30"
+    ],
+    "blocked": [
+      "13:00"
+    ]
+  }
+}
